@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 업무보고 생성기</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .upload-area {
+            border: 2px dashed #007AFF;
+            border-radius: 15px;
+            padding: 40px 20px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area:hover {
+            background: #f0f8ff;
+            border-color: #0056CC;
+        }
+        
+        .upload-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .upload-text {
+            color: #007AFF;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+        
+        .button {
+            background: linear-gradient(45deg, #007AFF, #0056CC);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,122,255,0.3);
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            text-align: left;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .loading {
+            text-align: center;
+            color: #007AFF;
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #007AFF;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>�� AI 업무보고 생성기</h1>
+        <p class="subtitle">이미지를 업로드하면 자동으로 업무보고를 생성합니다!</p>
+        
+        <div class="upload-area" onclick="document.getElementById('imageInput').click()">
+            <div class="upload-icon">📷</div>
+            <div class="upload-text">이미지 업로드</div>
+            <div style="color: #999; margin-top: 10px;">클릭하여 이미지 선택</div>
+        </div>
+        
+        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+        
+        <button class="button" onclick="startVoiceInput()">�� 음성 입력</button>
+        <button class="button" onclick="startTextInput()">📝 텍스트 입력</button>
+        
+        <div id="result" class="result hidden">
+            <h3>📄 생성된 보고서</h3>
+            <div id="reportContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // 이미지 업로드 처리
+        document.getElementById('imageInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                showLoading();
+                // 실제로는 여기에 AI 분석 코드 추가
+                setTimeout(() => {
+                    generateReport('이미지에서 텍스트를 추출했습니다: ' + file.name);
+                }, 2000);
+            }
+        });
+        
+        // 음성 입력 (시뮬레이션)
+        function startVoiceInput() {
+            showLoading();
+            setTimeout(() => {
+                generateReport('음성으로 입력된 내용: 회의에서 논의된 주요 사항들을 정리했습니다.');
+            }, 2000);
+        }
+        
+        // 텍스트 입력
+        function startTextInput() {
+            const text = prompt('보고서로 만들 텍스트를 입력하세요:');
+            if (text) {
+                showLoading();
+                setTimeout(() => {
+                    generateReport('입력된 텍스트: ' + text);
+                }, 1500);
+            }
+        }
+        
+        // 로딩 표시
+        function showLoading() {
+            const result = document.getElementById('result');
+            result.className = 'result';
+            result.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>AI가 보고서를 생성하고 있습니다...</p>
+                </div>
+            `;
+        }
+        
+        // 보고서 생성
+        function generateReport(inputText) {
+            const result = document.getElementById('result');
+            const reportContent = document.getElementById('reportContent');
+            
+            const report = `
+                <h4>📋 업무보고서</h4>
+                <p><strong>생성일:</strong> ${new Date().toLocaleDateString('ko-KR')}</p>
+                <p><strong>입력 내용:</strong> ${inputText}</p>
+                
+                <h4>📄 보고서 내용</h4>
+                <p>본 보고서는 AI가 자동으로 생성한 업무보고서입니다.</p>
+                <p>주요 내용을 정리하면 다음과 같습니다:</p>
+                <ul>
+                    <li>입력된 정보를 바탕으로 체계적인 보고서 작성</li>
+                    <li>업무 상황에 맞는 전문적인 형식 적용</li>
+                    <li>추가 분석 및 검토 필요</li>
+                </ul>
+                
+                <h4>💡 제안사항</h4>
+                <p>• 관련 부서와의 협의 진행</p>
+                <p>• 구체적인 실행 계획 수립</p>
+                <p>• 후속 조치 방안 검토</p>
+                
+                <button class="button" onclick="downloadReport()" style="margin-top: 20px;">
+                    📥 보고서 다운로드
+                </button>
+            `;
+            
+            reportContent.innerHTML = report;
+        }
+        
+        // 보고서 다운로드
+        function downloadReport() {
+            const content = document.getElementById('reportContent').innerText;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = '업무보고서_' + new Date().toISOString().split('T')[0] + '.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
